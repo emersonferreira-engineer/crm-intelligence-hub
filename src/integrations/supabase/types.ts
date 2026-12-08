@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           org_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -68,6 +69,7 @@ export type Database = {
           updated_at: string
           vencimento: string | null
         }
+        ComputedFields: never
         Insert: {
           assunto: string
           created_at?: string
@@ -131,6 +133,7 @@ export type Database = {
           valor_anterior: string | null
           valor_novo: string | null
         }
+        ComputedFields: never
         Insert: {
           acao: string
           campo?: string | null
@@ -184,6 +187,7 @@ export type Database = {
           roteiro: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assunto: string
           cadencia_id: string
@@ -236,6 +240,7 @@ export type Database = {
           org_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           canal_padrao?: string
@@ -283,6 +288,7 @@ export type Database = {
           receita: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           canal?: string
           cliques?: number
@@ -346,6 +352,7 @@ export type Database = {
           ultimo_contato: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           compras?: number
           contato?: string | null
@@ -427,6 +434,7 @@ export type Database = {
           trilha: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categoria?: string
           created_at?: string
@@ -481,6 +489,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           cliente?: string | null
           cliente_id?: string | null
@@ -525,6 +534,7 @@ export type Database = {
           created_at: string
           dominio: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dominio: string
@@ -547,6 +557,7 @@ export type Database = {
           site: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cidade?: string | null
           created_at?: string
@@ -589,6 +600,7 @@ export type Database = {
           org_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           descricao?: string | null
@@ -631,6 +643,7 @@ export type Database = {
           receita: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           despesas_operacionais?: number
@@ -688,6 +701,7 @@ export type Database = {
           telefone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campanha?: string | null
           campanha_id?: string | null
@@ -765,6 +779,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -820,6 +835,7 @@ export type Database = {
           responsavel: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           equipe_id?: string | null
@@ -881,6 +897,7 @@ export type Database = {
           updated_at: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           cliente: string
           cliente_id?: string | null
@@ -954,6 +971,7 @@ export type Database = {
           nome: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dominio?: string | null
@@ -982,6 +1000,7 @@ export type Database = {
           org_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           cargo?: string
@@ -1024,6 +1043,7 @@ export type Database = {
           permitido: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acao: string
           created_at?: string
@@ -1070,6 +1090,7 @@ export type Database = {
           valor: number
           vendedor: string
         }
+        ComputedFields: never
         Insert: {
           cliente: string
           cliente_id?: string | null
@@ -1140,14 +1161,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      equipe_atual: { Args: never; Returns: string }
-      org_atual: { Args: never; Returns: string }
+      equipe_atual: { Args: Record<PropertyKey, never>; Returns: string }
+      org_atual: { Args: Record<PropertyKey, never>; Returns: string }
       papel_atual: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_papel"]
       }
-      pode_escrever: { Args: never; Returns: boolean }
-      pode_excluir: { Args: never; Returns: boolean }
+      pode_escrever: { Args: Record<PropertyKey, never>; Returns: boolean }
+      pode_excluir: { Args: Record<PropertyKey, never>; Returns: boolean }
       pode_ver: {
         Args: { _equipe: string; _org: string; _owner: string }
         Returns: boolean
